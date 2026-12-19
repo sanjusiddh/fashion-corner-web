@@ -30,6 +30,12 @@ jobs:
       - name: Build application
         run: npm run build
 
+      - name: Debug GitHub context
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch reference: ${{ github.ref }}"
+          echo "Event: ${{ github.event_name }}"
+
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
